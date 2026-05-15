@@ -1,12 +1,12 @@
-import "./footer.scss"
+import "./footer.scss";
 
 const Footer = () => {
   return (
-    <div className='footer'>
+    <div className="footer">
       <span>Zaid_Admin</span>
       <span>@zaid__dev Admin Dashboard</span>
     </div>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
