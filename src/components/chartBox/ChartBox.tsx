@@ -1,34 +1,29 @@
 import "./chartBox.scss";
 import { Link } from "react-router-dom";
 import { ResponsiveContainer, LineChart, Line, Tooltip } from "recharts";
+import type { ChartBoxData } from "../../types";
 
-type Props = {
-  color: string;
-  icon: string;
-  title: string;
-  dataKey: string;
-  number: number | string;
-  percentage: number;
-  chartData: object[];
-};
+type Props = ChartBoxData;
 
 const ChartBox = (props: Props) => {
+  const { color, icon, title, dataKey, number, percentage, chartData } = props;
+
   return (
     <div className="chartBox">
       <div className="boxInfo">
         <div className="title">
-          <img src={props.icon} alt="user" />
-          <span>{props.title}</span>
+          <img src={icon} alt={title} />
+          <span>{title}</span>
         </div>
-        <h1>{props.number}</h1>
-        <Link to="/" style={{ color: props.color }}>
+        <h1>{number}</h1>
+        <Link to="/" style={{ color }}>
           View all
         </Link>
       </div>
       <div className="chartInfo">
         <div className="chart">
           <ResponsiveContainer width="99%" height="100%">
-            <LineChart data={props.chartData}>
+            <LineChart data={chartData}>
               <Tooltip
                 contentStyle={{ background: "transparent", border: "none" }}
                 labelStyle={{ display: "none" }}
@@ -36,9 +31,9 @@ const ChartBox = (props: Props) => {
               />
               <Line
                 type="monotone"
-                stroke={props.color}
+                stroke={color}
                 strokeWidth={2}
-                dataKey={props.dataKey}
+                dataKey={dataKey}
                 dot={false}
               />
             </LineChart>
@@ -47,9 +42,9 @@ const ChartBox = (props: Props) => {
         <div className="texts">
           <span
             className="percentage"
-            style={{ color: props.percentage < 0 ? "tomato" : "limegreen" }}
+            style={{ color: percentage < 0 ? "tomato" : "limegreen" }}
           >
-            45%
+            {percentage}%
           </span>
           <span className="duration">this month</span>
         </div>

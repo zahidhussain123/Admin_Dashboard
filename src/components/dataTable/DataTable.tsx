@@ -8,34 +8,33 @@ type Props = {
   slug: string;
 };
 
-const DataTable = (props: Props) => {
+const DataTable = ({ columns, rows, slug }: Props) => {
   const handleDelete = (id: number) => {
-    console.log(id)
+    console.log(`Deleting item with id: ${id}`);
   };
+
   const actionColumn: GridColDef = {
     field: "action",
     headerName: "Action",
     width: 200,
-    renderCell: (params) => {
-      return (
-        <div className="action">
-          <Link to={`/${props.slug}/${params.row.id}`}>
-            <img src="/view.svg" alt="edit" />
-          </Link>
-          <div className="delete" onClick={() => handleDelete(params.row.id)}>
-            <img src="/delete.svg" alt="delete" />
-          </div>
+    renderCell: (params) => (
+      <div className="action">
+        <Link to={`/${slug}/${params.row.id}`}>
+          <img src="/view.svg" alt="View details" />
+        </Link>
+        <div className="delete" onClick={() => handleDelete(params.row.id)}>
+          <img src="/delete.svg" alt="Delete" />
         </div>
-      );
-    },
+      </div>
+    ),
   };
 
   return (
     <div className="dataTable">
       <DataGrid
         className="dataGrid"
-        rows={props.rows}
-        columns={[...props.columns, actionColumn]}
+        rows={rows}
+        columns={[...columns, actionColumn]}
         initialState={{
           pagination: {
             paginationModel: {
