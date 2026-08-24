@@ -555,7 +555,7 @@ export const singleProduct: SingleProductData = {
     description: "The PS5 console unleashes new gaming possibilities that you never anticipated.",
     producer: "Sony Corporation",
     address: "1-7-1 Konan Minato-ku Tokyo 108-0075 Japan",
-    inStock: true,
+    inStock: "Yes",
   },
   activities: [
     { time: "2 hours ago", text: "John Doe purchased the product" },
