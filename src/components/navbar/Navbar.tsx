@@ -4,8 +4,8 @@ const Navbar = () => {
   return (
     <div className="navbar">
       <div className="logo">
-        <img src="logo.svg" alt="Logo" />
-        <span>Zaid_dev</span>
+        <img src="/logo.svg" alt="Zahid Hussain" />
+        <span>Zahid Hussain</span>
       </div>
       <div className="icons">
         <img src="/search.svg" alt="Search" />
